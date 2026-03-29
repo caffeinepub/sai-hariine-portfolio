@@ -1,0 +1,183 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "PlusJakartaSans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Core palette */
+    --background: 0.973 0.006 220;
+    --foreground: 0.22 0.045 220;
+    --card: 1 0 0;
+    --card-foreground: 0.22 0.045 220;
+    --popover: 1 0 0;
+    --popover-foreground: 0.22 0.045 220;
+    --primary: 0.22 0.045 220;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.43 0.07 218;
+    --secondary-foreground: 1 0 0;
+    --muted: 0.94 0.008 220;
+    --muted-foreground: 0.48 0.03 220;
+    --accent: 0.8 0.15 75;
+    --accent-foreground: 0.18 0.04 220;
+    --destructive: 0.68 0.16 35;
+    --destructive-foreground: 1 0 0;
+    --border: 0.88 0.012 220;
+    --input: 0.88 0.012 220;
+    --ring: 0.43 0.07 218;
+    --chart-1: 0.8 0.15 75;
+    --chart-2: 0.68 0.16 35;
+    --chart-3: 0.43 0.07 218;
+    --chart-4: 0.22 0.045 220;
+    --chart-5: 0.55 0.1 220;
+    --sidebar: 0.97 0.006 220;
+    --sidebar-foreground: 0.22 0.045 220;
+    --sidebar-primary: 0.22 0.045 220;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0.008 220;
+    --sidebar-accent-foreground: 0.22 0.045 220;
+    --sidebar-border: 0.88 0.012 220;
+    --sidebar-ring: 0.43 0.07 218;
+    /* Custom portfolio tokens */
+    --navy: oklch(0.22 0.045 220);
+    --steel: oklch(0.43 0.07 218);
+    --amber: oklch(0.8 0.15 75);
+    --coral: oklch(0.68 0.16 35);
+    --lightbg: oklch(0.973 0.006 220);
+    --footer-bg: oklch(0.19 0.045 218);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Poppins", "PlusJakartaSans", system-ui, sans-serif;
+  }
+}
+
+/* Fade-in animation for sections */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Timeline dot pulse */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.43 0.07 218 / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px oklch(0.43 0.07 218 / 0);
+  }
+}
+
+.timeline-dot {
+  animation: pulse-dot 2.5s ease-in-out infinite;
+}
+
+/* Progress ring animation */
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: var(--dash-total);
+  }
+  to {
+    stroke-dashoffset: var(--dash-offset);
+  }
+}
+
+.ring-path {
+  animation: ring-fill 1.2s ease-out forwards;
+  animation-play-state: paused;
+}
+
+.ring-path.animated {
+  animation-play-state: running;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--amber), var(--coral));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px oklch(0.22 0.045 220 / 0.12);
+}
+
+/* Nav link underline animation */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--amber);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.97 0.006 220);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.43 0.07 218 / 0.4);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ring-path {
+    animation: none;
+    stroke-dashoffset: var(--dash-offset);
+  }
+  .timeline-dot {
+    animation: none;
+  }
+}
